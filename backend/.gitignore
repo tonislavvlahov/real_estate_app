@@ -1,0 +1,13 @@
+# Node.js
+backend/node_modules/
+backend/package-lock.json
+
+# Environment variables (ако добавиш .env файл в бъдеще)
+.env
+
+# VS Code
+.vscode/
+
+# OS файлове
+.DS_Store
+Thumbs.db
