@@ -17,14 +17,13 @@ A web application for browsing and searching property listings with an interacti
 
 ## Project Structure
 
-real_estate_app/
-├── backend/
-│   ├── server.js        # Express server, MongoDB connection, API endpoints
-│   └── package.json
-└── frontend/
-├── index.html       # Main page
-├── script.js        # Logic, fetch requests, map rendering
-└── style.css        # Styles
+| Path | Description |
+|------|-------------|
+| `backend/server.js` | Express server, MongoDB connection, API endpoints |
+| `backend/package.json` | Dependencies |
+| `frontend/index.html` | Main page |
+| `frontend/script.js` | Logic, fetch requests, map rendering |
+| `frontend/style.css` | Styles |
 
 ---
 
