@@ -1,13 +1,13 @@
-# 🏠 Real Estate Platform
+# Real Estate Platform
 
-Уеб приложение за преглед и търсене на имоти с интерактивна карта, филтри и статистики.
+A web application for browsing and searching property listings with an interactive map, filters, and statistics.
 
 ---
 
-## 📸 Технологии
+## Tech Stack
 
-| Слой | Технология |
-|------|-----------|
+| Layer | Technology |
+|-------|------------|
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
 | Frontend | HTML, CSS, JavaScript |
@@ -15,76 +15,71 @@
 
 ---
 
-## 📁 Структура
+## Project Structure
 
-```
 real_estate_app/
 ├── backend/
-│   ├── server.js        # Express сървър + MongoDB + API endpoints
+│   ├── server.js        # Express server, MongoDB connection, API endpoints
 │   └── package.json
 └── frontend/
-    ├── index.html       # Главна страница
-    ├── script.js        # Логика, fetch заявки, карта
-    └── style.css        # Стилове
-```
+├── index.html       # Main page
+├── script.js        # Logic, fetch requests, map rendering
+└── style.css        # Styles
 
 ---
 
-## ⚙️ Инсталация
+## Getting Started
 
-### Изисквания
+### Requirements
 - Node.js v18+
-- MongoDB (локално)
-- VS Code + Live Server разширение
+- MongoDB (local)
+- VS Code + Live Server extension
 
-### 1. Клониране
+### 1. Clone the repository
 ```bash
 git clone https://github.com/YOUR_USERNAME/real_estate_app.git
 cd real_estate_app
 ```
 
-### 2. Стартиране на бекенда
+### 2. Start the backend
 ```bash
 cd backend
 npm install
 node server.js
 ```
 
-Трябва да видиш:
-```
-✅ Connected to MongoDB
-🚀 Server running on http://localhost:4000
-```
+Expected output:
+Connected to MongoDB Server running on http://localhost:4000
 
-### 3. Стартиране на фронтенда
-Отвори `frontend/index.html` с **Live Server** в VS Code.
+### 3. Start the frontend
+Open `frontend/index.html` with **Live Server** in VS Code.
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
-| Метод | Endpoint | Описание |
-|-------|----------|----------|
-| GET | `/listings` | Всички имоти |
-| GET | `/search?minPrice=&maxPrice=&rooms=` | Филтър по цена и стаи |
-| GET | `/near?lng=&lat=` | Имоти в радиус 5km |
-| GET | `/stats` | Статистики по тип имот |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/listings` | Get all listings |
+| GET | `/search?minPrice=&maxPrice=&rooms=` | Filter by price and rooms |
+| GET | `/near?lng=&lat=` | Listings within 5km radius |
+| GET | `/stats` | Statistics grouped by property type |
 
 ---
 
-## 🗄️ База данни
+## Database
 
-- **База:** `real_estate`
-- **Колекция:** `listings`
+- **Database:** `real_estate`
+- **Collection:** `listings`
 
-Примерен документ:
+Sample document:
 ```json
 {
-  "title": "Тристаен апартамент Лозенец",
+  "title": "Three-room apartment Lozenets",
   "type": "apartment",
   "price": 150000,
   "rooms": 3,
-  "address": "ул. Витоша 15, София",
+  "address": "15 Vitosha St, Sofia",
   "location": {
     "type": "Point",
     "coordinates": [23.3219, 42.6977]
@@ -92,23 +87,23 @@ node server.js
 }
 ```
 
-> ⚠️ За да работи `/near`, създай 2dsphere индекс:
+> **Note:** The `/near` endpoint requires a 2dsphere index:
 > ```
 > db.listings.createIndex({ location: "2dsphere" })
 > ```
 
 ---
 
-## 🌐 Конфигурация
+## Configuration
 
-| Параметър | Стойност |
-|-----------|----------|
-| Backend порт | `4000` |
+| Parameter | Value |
+|-----------|-------|
+| Backend port | `4000` |
 | MongoDB URL | `mongodb://localhost:27017` |
-| API URL (frontend) | `http://localhost:4000` |
+| API base URL | `http://localhost:4000` |
 
 ---
 
-## 📄 Лиценз
+## License
 
 MIT
